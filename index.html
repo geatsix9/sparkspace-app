@@ -12,7 +12,6 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #eef1f8;
     }
-    /* Gradasi Header & Login yang lebih modern, kontras, dan nyaman di mata */
     .hero-grad {
       background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 48%, #7c3aed 100%);
     }
@@ -36,7 +35,6 @@
     <!-- SCREEN 1: HALAMAN LOGIN & REGISTER (SEBELUM MASUK APPS)   -->
     <!-- ========================================================= -->
     <section id="authScreen" class="login-bg min-h-screen px-5 py-8 flex flex-col justify-between text-white">
-      <!-- Branding Atas -->
       <div class="pt-4">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs font-semibold text-indigo-200">
           <span>✨</span>
@@ -46,13 +44,11 @@
           Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-violet-300 to-pink-300">SparkSpace</span>
         </h1>
         <p class="text-xs text-indigo-200/80 mt-1.5 leading-relaxed">
-          Kelola jurnal harian, keuangan emosional, target impian, dan musik penyemangat dalam satu ruang pribadi.
+          Kelola jurnal harian, keuangan emosional, target impian, notelist kegiatan, dan musik penyemangat dalam satu ruang pribadi.
         </p>
       </div>
 
-      <!-- Kartu Form Glassmorphism -->
       <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-5 shadow-2xl my-6">
-        <!-- Switch Tab Login / Daftar -->
         <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-950/40 mb-5">
           <button id="tabLoginBtn" onclick="switchAuthMode('login')" class="py-2 rounded-xl text-xs font-bold bg-white text-indigo-950 shadow transition">
             Masuk
@@ -62,7 +58,6 @@
           </button>
         </div>
 
-        <!-- Form Login -->
         <form id="loginForm" class="space-y-3.5">
           <div>
             <label class="block text-[11px] font-semibold text-indigo-200 mb-1">Username</label>
@@ -79,7 +74,7 @@
           </div>
           <p id="authErrorMsg" class="hidden text-xs text-rose-300 bg-rose-500/20 border border-rose-400/30 rounded-xl px-3 py-2"></p>
           <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 hover:opacity-95 text-white font-extrabold text-xs shadow-lg shadow-indigo-950/50 transition">
-            Masuk ke Dashboard →
+            Login
           </button>
           <div class="pt-1 text-center">
             <p class="text-[11px] text-indigo-200/80">
@@ -88,7 +83,6 @@
           </div>
         </form>
 
-        <!-- Form Daftar Akun Baru -->
         <form id="registerForm" class="hidden space-y-3.5">
           <div>
             <label class="block text-[11px] font-semibold text-indigo-200 mb-1">Username Baru</label>
@@ -163,40 +157,44 @@
               <p class="text-base font-extrabold text-emerald-600 mt-0.5" id="summaryBudget">Rp 0</p>
             </div>
             <div class="text-right">
-              <p class="text-[11px] font-semibold text-slate-400 uppercase">Top Dream</p>
-              <p class="text-base font-extrabold text-indigo-600 mt-0.5" id="summaryDreamPct">0%</p>
+              <p class="text-[11px] font-semibold text-slate-400 uppercase">NoteList Selesai</p>
+              <p class="text-base font-extrabold text-indigo-600 mt-0.5" id="summaryNotesDone">0/0</p>
             </div>
           </div>
           <div class="grid grid-cols-3 gap-2 pt-3">
             <button onclick="openJournalModal()" class="py-2 px-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">+ Jurnal</button>
-            <button onclick="openTxModal()" class="py-2 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition">+ Catat Uang</button>
-            <button onclick="openDreamModal()" class="py-2 px-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold transition">+ Target</button>
+            <button onclick="openTxModal()" class="py-2 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition">+ Uang</button>
+            <button onclick="switchTab('notelist')" class="py-2 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold transition">☑ NoteList</button>
           </div>
         </div>
       </section>
 
-      <!-- 3. 5 QUICK ACTION CIRCLES -->
-      <section class="px-5 pt-5 pb-2">
-        <div class="grid grid-cols-5 gap-2 text-center">
+      <!-- 3. QUICK ACTION CIRCLES (6 MENU TERMASUK NOTELIST) -->
+      <section class="px-3 pt-5 pb-2">
+        <div class="grid grid-cols-6 gap-1.5 text-center">
           <button onclick="switchTab('journal')" class="flex flex-col items-center gap-1.5 group">
-            <span class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-600 to-violet-500 text-white flex items-center justify-center text-lg shadow-md shadow-indigo-200 group-active:scale-95 transition">✍️</span>
-            <span class="text-[11px] font-semibold text-slate-700">Journal</span>
+            <span class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-600 to-violet-500 text-white flex items-center justify-center text-base shadow-md shadow-indigo-200 group-active:scale-95 transition">✍️</span>
+            <span class="text-[10px] font-semibold text-slate-700">Journal</span>
           </button>
           <button onclick="switchTab('budget')" class="flex flex-col items-center gap-1.5 group">
-            <span class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-600 to-teal-400 text-white flex items-center justify-center text-lg shadow-md shadow-emerald-200 group-active:scale-95 transition">💸</span>
-            <span class="text-[11px] font-semibold text-slate-700">Budget</span>
+            <span class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-600 to-teal-400 text-white flex items-center justify-center text-base shadow-md shadow-emerald-200 group-active:scale-95 transition">💸</span>
+            <span class="text-[10px] font-semibold text-slate-700">Budget</span>
           </button>
           <button onclick="switchTab('dreams')" class="flex flex-col items-center gap-1.5 group">
-            <span class="w-12 h-12 rounded-full bg-gradient-to-br from-sky-600 to-cyan-400 text-white flex items-center justify-center text-lg shadow-md shadow-sky-200 group-active:scale-95 transition">🎯</span>
-            <span class="text-[11px] font-semibold text-slate-700">Dreams</span>
+            <span class="w-11 h-11 rounded-full bg-gradient-to-br from-sky-600 to-cyan-400 text-white flex items-center justify-center text-base shadow-md shadow-sky-200 group-active:scale-95 transition">🎯</span>
+            <span class="text-[10px] font-semibold text-slate-700">Dreams</span>
           </button>
           <button onclick="switchTab('sparks')" class="flex flex-col items-center gap-1.5 group">
-            <span class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-orange-400 text-white flex items-center justify-center text-lg shadow-md shadow-amber-200 group-active:scale-95 transition">✨</span>
-            <span class="text-[11px] font-semibold text-slate-700">Sparks</span>
+            <span class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-500 to-orange-400 text-white flex items-center justify-center text-base shadow-md shadow-amber-200 group-active:scale-95 transition">✨</span>
+            <span class="text-[10px] font-semibold text-slate-700">Sparks</span>
           </button>
           <button onclick="switchTab('songs')" class="flex flex-col items-center gap-1.5 group">
-            <span class="w-12 h-12 rounded-full bg-gradient-to-br from-fuchsia-600 to-pink-500 text-white flex items-center justify-center text-lg shadow-md shadow-pink-200 group-active:scale-95 transition">🎧</span>
-            <span class="text-[11px] font-semibold text-slate-700">Songs</span>
+            <span class="w-11 h-11 rounded-full bg-gradient-to-br from-fuchsia-600 to-pink-500 text-white flex items-center justify-center text-base shadow-md shadow-pink-200 group-active:scale-95 transition">🎧</span>
+            <span class="text-[10px] font-semibold text-slate-700">Songs</span>
+          </button>
+          <button onclick="switchTab('notelist')" class="flex flex-col items-center gap-1.5 group">
+            <span class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-600 to-yellow-400 text-white flex items-center justify-center text-base shadow-md shadow-amber-200 group-active:scale-95 transition">☑</span>
+            <span class="text-[10px] font-semibold text-slate-700">NoteList</span>
           </button>
         </div>
       </section>
@@ -204,10 +202,13 @@
       <!-- KONTEN DINAMIS PER TAB -->
       <main id="appContent" class="px-4 pt-3 space-y-4 flex-1"></main>
 
-      <!-- BOTTOM NAVIGATION BAR (6 ITEM: HOME, JOURNAL, BUDGET, DREAMS, SPARKS, AKUN) -->
+      <!-- BOTTOM NAVIGATION BAR (6 ITEM) -->
       <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur border-t border-slate-200 px-1.5 py-2 grid grid-cols-6 text-center z-30">
         <button data-nav="home" onclick="switchTab('home')" class="nav-item flex flex-col items-center py-1 rounded-xl text-indigo-600 font-bold text-[10px] bg-indigo-50">
           <span class="text-sm">🏠</span>Home
+        </button>
+        <button data-nav="notelist" onclick="switchTab('notelist')" class="nav-item flex flex-col items-center py-1 rounded-xl text-slate-500 font-medium text-[10px]">
+          <span class="text-sm">☑</span>NoteList
         </button>
         <button data-nav="journal" onclick="switchTab('journal')" class="nav-item flex flex-col items-center py-1 rounded-xl text-slate-500 font-medium text-[10px]">
           <span class="text-sm">✍️</span>Journal
@@ -217,9 +218,6 @@
         </button>
         <button data-nav="dreams" onclick="switchTab('dreams')" class="nav-item flex flex-col items-center py-1 rounded-xl text-slate-500 font-medium text-[10px]">
           <span class="text-sm">🎯</span>Dreams
-        </button>
-        <button data-nav="sparks" onclick="switchTab('sparks')" class="nav-item flex flex-col items-center py-1 rounded-xl text-slate-500 font-medium text-[10px]">
-          <span class="text-sm">✨</span>Sparks
         </button>
         <button data-nav="account" onclick="switchTab('account')" class="nav-item flex flex-col items-center py-1 rounded-xl text-slate-500 font-medium text-[10px]">
           <span class="text-sm">👤</span>Akun
@@ -248,7 +246,7 @@
   <script>
     const AUTH_ACCOUNTS_KEY = 'sparkspace_accounts_v1';
     const AUTH_SESSION_KEY = 'sparkspace_session_v1';
-    const STORAGE_KEY = 'sparkspace_v3_data';
+    const STORAGE_KEY = 'sparkspace_v4_data';
 
     let lastDeletedSnapshot = null;
     let toastTimer = null;
@@ -401,6 +399,11 @@
     // --- DATA & STATE UTAMA ---
     const defaultState = () => ({
       profile: { name: 'Victor', moodEmoji: '😊', moodLabel: 'Happy', streak: 7, weeklyBudget: 750000 },
+      notelist: [
+        { id: crypto.randomUUID(), task: 'Review catatan & rencana hari ini', category: 'Harian', done: true, createdAt: todayStr() },
+        { id: crypto.randomUUID(), task: 'Catat pengeluaran & cek sisa budget', category: 'Keuangan', done: false, createdAt: todayStr() },
+        { id: crypto.randomUUID(), task: 'Belajar 45 menit tanpa distraksi', category: 'Fokus', done: false, createdAt: todayStr() }
+      ],
       journals: [
         { id: crypto.randomUUID(), moodEmoji: '😊', moodLabel: 'Happy', title: 'Pagi yang produktif', content: 'Berhasil menyusun rencana mingguan dan menjaga ritme belajar.', tags: ['fokus', 'pagi'], date: todayStr() }
       ],
@@ -553,8 +556,11 @@
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.nav-item').forEach(btn => {
-        const isActive = btn.dataset.nav === tab || (tab === 'songs' && btn.dataset.nav === 'sparks');
-        btn.className = isActive
+        const isActive =
+          btn.dataset.nav === tab ||
+          ((tab === 'songs' || tab === 'sparks') && btn.dataset.nav === 'home' && false);
+        const tabMatch = btn.dataset.nav === tab;
+        btn.className = tabMatch
           ? 'nav-item flex flex-col items-center py-1 rounded-xl text-indigo-600 font-bold text-[10px] bg-indigo-50'
           : 'nav-item flex flex-col items-center py-1 rounded-xl text-slate-500 font-medium text-[10px]';
       });
@@ -590,13 +596,15 @@
       budgetEl.textContent = formatRupiah(remaining);
       budgetEl.className = `text-base font-extrabold mt-0.5 ${remaining >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
 
-      const topDream = state.dreams[0];
-      document.getElementById('summaryDreamPct').textContent = topDream ? `${calcDreamPct(topDream)}%` : '0%';
+      const notes = state.notelist || [];
+      const doneCount = notes.filter(n => n.done).length;
+      document.getElementById('summaryNotesDone').textContent = `${doneCount}/${notes.length}`;
     }
 
     function renderContent() {
       const container = document.getElementById('appContent');
       if (activeTab === 'home') container.innerHTML = viewHome();
+      else if (activeTab === 'notelist') container.innerHTML = viewNoteList();
       else if (activeTab === 'journal') container.innerHTML = viewJournal();
       else if (activeTab === 'budget') container.innerHTML = viewBudget();
       else if (activeTab === 'dreams') container.innerHTML = viewDreams();
@@ -608,7 +616,7 @@
     function viewHome() {
       const spark = state.sparks[0] || { text: 'Mulai harimu dengan niat yang jelas.', author: 'SparkSpace' };
       const song = state.songs.find(s => s.id === activeSongId) || state.songs[0];
-      const latestJournal = state.journals[0];
+      const previewNotes = (state.notelist || []).slice(0, 3);
       const latestTx = state.transactions.slice(0, 2);
 
       return `
@@ -622,21 +630,23 @@
           <p class="text-[11px] text-indigo-200 mt-1.5">— ${escapeHtml(spark.author || 'Personal')}</p>
         </div>
 
-        <!-- Ringkasan Jurnal Terbaru -->
-        <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-sm font-extrabold">✍️ Jurnal Terbaru</h3>
-            <button onclick="openJournalModal()" class="text-xs font-bold text-indigo-600">+ Tulis</button>
+        <!-- Ringkasan NoteList Cepat di Home -->
+        <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold">☑ NoteList Kegiatan</h3>
+            <button onclick="switchTab('notelist')" class="text-xs font-bold text-indigo-600">Kelola Semua →</button>
           </div>
-          ${latestJournal ? `
-            <div class="p-3 rounded-2xl bg-slate-50">
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-bold">${latestJournal.moodEmoji} ${escapeHtml(latestJournal.title || latestJournal.moodLabel)}</span>
-                <span class="text-slate-400">${latestJournal.date}</span>
-              </div>
-              <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(latestJournal.content)}</p>
-            </div>
-          ` : `<p class="text-xs text-slate-400">Belum ada catatan jurnal.</p>`}
+          <div class="space-y-2">
+            ${previewNotes.length ? previewNotes.map(item => `
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-slate-50 text-xs cursor-pointer">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleNoteDone('${item.id}')" class="w-4 h-4 rounded accent-indigo-600 shrink-0">
+                  <span class="${item.done ? 'line-through text-slate-400' : 'text-slate-700 font-semibold'} truncate">${escapeHtml(item.task)}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold shrink-0">${escapeHtml(item.category || 'Umum')}</span>
+              </label>
+            `).join('') : `<p class="text-xs text-slate-400">Belum ada kegiatan di NoteList.</p>`}
+          </div>
         </div>
 
         <!-- Ringkasan Transaksi & Mood -->
@@ -675,6 +685,126 @@
           </div>
         ` : ''}
       `;
+    }
+
+    // --- FITUR NOTELIST (SUSUN KEGIATAN & CORET SAAT SELESAI) ---
+    function viewNoteList() {
+      const notes = state.notelist || [];
+      const doneCount = notes.filter(n => n.done).length;
+
+      return `
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-extrabold">☑ NoteList Kegiatan</h2>
+            <p class="text-[11px] text-slate-400">Centang kegiatan yang sudah selesai untuk mencoretnya (${doneCount}/${notes.length} selesai)</p>
+          </div>
+        </div>
+
+        <!-- Form Cepat Tambah Kegiatan -->
+        <form onsubmit="handleQuickAddNote(event)" class="bg-white rounded-3xl p-3.5 border border-slate-100 shadow-xs space-y-2.5">
+          <div class="flex gap-2">
+            <input id="quickNoteInput" type="text" required placeholder="Tulis kegiatan baru..." class="flex-1 border border-slate-200 rounded-2xl px-3.5 py-2 text-xs focus:outline-none focus:border-indigo-500">
+            <select id="quickNoteCategory" class="border border-slate-200 rounded-2xl px-2.5 py-2 text-xs bg-slate-50 font-semibold">
+              <option value="Harian">Harian</option>
+              <option value="Kerja/Belajar">Kerja/Belajar</option>
+              <option value="Pribadi">Pribadi</option>
+              <option value="Keuangan">Keuangan</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+            + Tambah ke NoteList
+          </button>
+        </form>
+
+        <!-- Daftar Kegiatan -->
+        <div class="space-y-2.5">
+          ${notes.length ? notes.map(item => `
+            <div class="bg-white rounded-2xl p-3.5 border ${item.done ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-100'} flex items-center justify-between gap-2 shadow-2xs">
+              <label class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer">
+                <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleNoteDone('${item.id}')" class="w-4 h-4 rounded accent-emerald-600 shrink-0">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold break-words ${item.done ? 'line-through text-slate-400' : 'text-slate-800'}">
+                    ${escapeHtml(item.task)}
+                  </p>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">${escapeHtml(item.category || 'Harian')}</span>
+                    <span class="text-[10px] text-slate-400">${item.done ? 'Selesai ✓' : 'Belum selesai'}</span>
+                  </div>
+                </div>
+              </label>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openNoteModal('${item.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold">Edit</button>
+                <button onclick="deleteNote('${item.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-semibold">Hapus</button>
+              </div>
+            </div>
+          `).join('') : `<div class="bg-white rounded-3xl p-6 text-center text-xs text-slate-400">NoteList masih kosong. Tambahkan kegiatan pertamamu di atas.</div>`}
+        </div>
+      `;
+    }
+
+    function handleQuickAddNote(e) {
+      e.preventDefault();
+      const input = document.getElementById('quickNoteInput');
+      const cat = document.getElementById('quickNoteCategory').value;
+      const taskText = input.value.trim();
+      if (!taskText) return;
+
+      state.notelist.unshift({
+        id: crypto.randomUUID(),
+        task: taskText,
+        category: cat,
+        done: false,
+        createdAt: todayStr()
+      });
+      input.value = '';
+      saveState('Kegiatan ditambahkan ke NoteList');
+    }
+
+    function toggleNoteDone(id) {
+      const item = (state.notelist || []).find(n => n.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      saveState(item.done ? 'Kegiatan dicoret (selesai)' : 'Coretan kegiatan dibatalkan');
+    }
+
+    function openNoteModal(id = null) {
+      const existing = (state.notelist || []).find(n => n.id === id);
+      openModal(existing ? 'Edit Kegiatan NoteList' : 'Tambah Kegiatan NoteList', `
+        <label class="block text-xs font-bold">Nama Kegiatan</label>
+        <input name="task" value="${escapeAttr(existing?.task || '')}" required class="w-full border rounded-xl px-3 py-2 text-xs">
+        <label class="block text-xs font-bold">Kategori</label>
+        <input name="category" value="${escapeAttr(existing?.category || 'Harian')}" required class="w-full border rounded-xl px-3 py-2 text-xs">
+        <label class="flex items-center gap-2 text-xs font-bold pt-1">
+          <input name="done" type="checkbox" ${existing?.done ? 'checked' : ''} class="rounded accent-indigo-600">
+          <span>Tandai sudah selesai (coret)</span>
+        </label>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Simpan Kegiatan</button>
+      `, (fd) => {
+        const task = fd.get('task').trim();
+        const category = fd.get('category').trim() || 'Harian';
+        const done = fd.get('done') === 'on';
+        if (existing) {
+          existing.task = task;
+          existing.category = category;
+          existing.done = done;
+          saveState('Kegiatan diperbarui');
+        } else {
+          state.notelist.unshift({
+            id: crypto.randomUUID(),
+            task,
+            category,
+            done,
+            createdAt: todayStr()
+          });
+          saveState('Kegiatan ditambahkan');
+        }
+      });
+    }
+
+    function deleteNote(id) {
+      lastDeletedSnapshot = structuredClone(state);
+      state.notelist = (state.notelist || []).filter(n => n.id !== id);
+      saveState('Kegiatan dihapus', true);
     }
 
     function viewJournal() {
@@ -895,7 +1025,6 @@
           <button onclick="logoutUser()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">Keluar</button>
         </div>
 
-        <!-- 1. Ganti Username Aktif -->
         <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-3">
           <div>
             <h3 class="text-sm font-extrabold text-slate-800">Ganti Username</h3>
@@ -909,7 +1038,6 @@
           </form>
         </div>
 
-        <!-- 2. Daftarkan Username & Password Baru -->
         <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-3">
           <div>
             <h3 class="text-sm font-extrabold text-slate-800">Daftarkan Akun Baru</h3>
@@ -930,7 +1058,6 @@
           </form>
         </div>
 
-        <!-- 3. Daftar Akun Terdaftar -->
         <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-2.5">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-slate-800">Akun Terdaftar (${accounts.length})</h3>
@@ -1374,7 +1501,6 @@
       renderContent();
     }
 
-    // Inisialisasi awal (cek apakah sudah login)
     getAccounts();
     checkAuthAndBoot();
   </script>
