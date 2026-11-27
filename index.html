@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SparkSpace — Personal Life & Mood Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f5fb;
+    }
+    .hero-grad {
+      background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 52%, #38bdf8 100%);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-violet-200">
+
+  <div class="max-w-md mx-auto min-h-screen bg-[#f6f7fc] shadow-2xl relative pb-24 flex flex-col">
+
+    <!-- 1. HEADER BERGRADASI (TANPA SIDEBAR) -->
+    <header class="hero-grad text-white pt-6 pb-20 px-5 rounded-b-[2rem] relative overflow-hidden">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs text-white/80 font-medium" id="greetingText">Good Morning ✨</p>
+          <h1 class="text-lg font-extrabold tracking-tight" id="userNameDisplay">Explorer</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openProfileModal()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur text-xs font-semibold transition">
+            🔥 <span id="streakBadge">7d</span>
+          </button>
+          <button onclick="resetDemoData()" title="Reset Data Contoh" class="p-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur text-xs font-semibold transition">
+            ↺
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Mood Selector di Header -->
+      <div class="mt-4 flex items-center justify-between bg-white/15 backdrop-blur-md rounded-2xl px-3 py-2">
+        <span class="text-xs font-medium text-white/90">Mood sekarang:</span>
+        <div class="flex gap-1.5" id="headerMoodBar">
+          <button onclick="setQuickMood('🤩', 'Excited')" class="mood-btn px-2 py-0.5 rounded-full text-sm hover:bg-white/25 transition">🤩</button>
+          <button onclick="setQuickMood('😊', 'Happy')" class="mood-btn px-2 py-0.5 rounded-full text-sm hover:bg-white/25 transition">😊</button>
+          <button onclick="setQuickMood('😐', 'Neutral')" class="mood-btn px-2 py-0.5 rounded-full text-sm hover:bg-white/25 transition">😐</button>
+          <button onclick="setQuickMood('😔', 'Sad')" class="mood-btn px-2 py-0.5 rounded-full text-sm hover:bg-white/25 transition">😔</button>
+          <button onclick="setQuickMood('🤯', 'Stressed')" class="mood-btn px-2 py-0.5 rounded-full text-sm hover:bg-white/25 transition">🤯</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. OVERLAPPING SUMMARY CARD -->
+    <section class="px-4 -mt-14 z-10">
+      <div class="bg-white rounded-3xl p-4 shadow-lg shadow-slate-200/80 border border-slate-100">
+        <div class="grid grid-cols-2 gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <p class="text-[11px] font-semibold text-slate-400 uppercase">Sisa Budget</p>
+            <p class="text-base font-extrabold text-emerald-600 mt-0.5" id="summaryBudget">Rp 0</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] font-semibold text-slate-400 uppercase">Top Dream</p>
+            <p class="text-base font-extrabold text-violet-600 mt-0.5" id="summaryDreamPct">0%</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-3">
+          <button onclick="openJournalModal()" class="py-2 px-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-bold transition">+ Jurnal</button>
+          <button onclick="openTxModal()" class="py-2 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition">+ Catat Uang</button>
+          <button onclick="openDreamModal()" class="py-2 px-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold transition">+ Target</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 5 QUICK ACTION CIRCLES -->
+    <section class="px-5 pt-5 pb-2">
+      <div class="grid grid-cols-5 gap-2 text-center">
+        <button onclick="switchTab('journal')" class="flex flex-col items-center gap-1.5 group">
+          <span class="w-12 h-12 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-400 text-white flex items-center justify-center text-lg shadow-md group-active:scale-95 transition">✍️</span>
+          <span class="text-[11px] font-semibold text-slate-700">Journal</span>
+        </button>
+        <button onclick="switchTab('budget')" class="flex flex-col items-center gap-1.5 group">
+          <span class="w-12 h-12 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-300 text-white flex items-center justify-center text-lg shadow-md group-active:scale-95 transition">💸</span>
+          <span class="text-[11px] font-semibold text-slate-700">Budget</span>
+        </button>
+        <button onclick="switchTab('dreams')" class="flex flex-col items-center gap-1.5 group">
+          <span class="w-12 h-12 rounded-full bg-gradient-to-tr from-sky-500 to-cyan-300 text-white flex items-center justify-center text-lg shadow-md group-active:scale-95 transition">🎯</span>
+          <span class="text-[11px] font-semibold text-slate-700">Dreams</span>
+        </button>
+        <button onclick="switchTab('sparks')" class="flex flex-col items-center gap-1.5 group">
+          <span class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 to-pink-400 text-white flex items-center justify-center text-lg shadow-md group-active:scale-95 transition">✨</span>
+          <span class="text-[11px] font-semibold text-slate-700">Sparks</span>
+        </button>
+        <button onclick="switchTab('songs')" class="flex flex-col items-center gap-1.5 group">
+          <span class="w-12 h-12 rounded-full bg-gradient-to-tr from-fuchsia-600 to-rose-400 text-white flex items-center justify-center text-lg shadow-md group-active:scale-95 transition">🎧</span>
+          <span class="text-[11px] font-semibold text-slate-700">Songs</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- KONTEN DINAMIS PER TAB -->
+    <main id="appContent" class="px-4 pt-3 space-y-4 flex-1"></main>
+
+    <!-- TOAST / UNDO BAR -->
+    <div id="toastBar" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 w-[90%] max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl z-40 flex items-center justify-between text-xs">
+      <span id="toastMessage">Tersimpan</span>
+      <button id="toastUndoBtn" class="hidden ml-3 px-2.5 py-1 rounded-lg bg-violet-500 hover:bg-violet-400 font-bold text-white">Undo</button>
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR (5 TAB) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-2 grid grid-cols-5 text-center z-30">
+      <button data-nav="home" onclick="switchTab('home')" class="nav-item flex flex-col items-center py-1 rounded-xl text-violet-600 font-bold text-[11px] bg-violet-50">
+        <span class="text-base">🏠</span>Home
+      </button>
+      <button data-nav="journal" onclick="switchTab('journal')" class="nav-item flex flex-col items-center py-1 rounded-xl text-slate-500 font-medium text-[11px]">
+        <span class="text-base">✍️</span>Journal
+      </button>
+      <button data-nav="budget" onclick="switchTab('budget')" class="nav-item flex flex-col items-center py-1 rounded-xl text-slate-500 font-medium text-[11px]">
+        <span class="text-base">💸</span>Budget
+      </button>
+      <button data-nav="dreams" onclick="switchTab('dreams')" class="nav-item flex flex-col items-center py-1 rounded-xl text-slate-500 font-medium text-[11px]">
+        <span class="text-base">🎯</span>Dreams
+      </button>
+      <button data-nav="sparks" onclick="switchTab('sparks')" class="nav-item flex flex-col items-center py-1 rounded-xl text-slate-500 font-medium text-[11px]">
+        <span class="text-base">✨</span>Sparks
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL FORM SERBAGUNA -->
+  <div id="modalBackdrop" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-3">
+    <div id="modalCard" class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="modalTitle" class="text-base font-extrabold text-slate-800">Form</h2>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      </div>
+      <form id="modalForm" class="space-y-3"></form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'sparkspace_v2_data';
+    let lastDeletedSnapshot = null;
+    let toastTimer = null;
+    let activeTab = 'home';
+    let activeSongId = null;
+    let activeVibeFilter = 'All';
+
+    const defaultState = () => ({
+      profile: { name: 'Reski', moodEmoji: '😊', moodLabel: 'Happy', streak: 7, weeklyBudget: 750000 },
+      journals: [
+        { id: crypto.randomUUID(), moodEmoji: '😊', moodLabel: 'Happy', title: 'Pagi yang produktif', content: 'Berhasil menyusun rencana mingguan dan menjaga ritme belajar.', tags: ['fokus', 'pagi'], date: todayStr() }
+      ],
+      transactions: [
+        { id: crypto.randomUUID(), type: 'income', amount: 750000, category: 'Allowance', emotion: 'Senang', note: 'Budget mingguan', dreamId: '', date: todayStr() },
+        { id: crypto.randomUUID(), type: 'expense', amount: 32000, category: 'Kopi & Snack', emotion: 'Stres', note: 'Lembur nugas', dreamId: '', date: todayStr() }
+      ],
+      dreams: [
+        {
+          id: crypto.randomUUID(),
+          title: 'Laptop Kerja & Ngoding',
+          targetAmount: 10000000,
+          currentAmount: 6500000,
+          deadline: '2026-12-31',
+          subquests: [
+            { id: crypto.randomUUID(), title: 'Riset spesifikasi RAM & SSD', done: true },
+            { id: crypto.randomUUID(), title: 'Sisihkan tabungan mingguan', done: false }
+          ]
+        }
+      ],
+      sparks: [
+        { id: crypto.randomUUID(), text: 'Progres kecil yang konsisten mengalahkan niat besar yang ditunda.', author: 'Daily Spark', category: 'Focus', favorite: true },
+        { id: crypto.randomUUID(), text: 'Kenali emosimu sebelum membeli sesuatu; tidak semua lelah butuh belanja.', author: 'Money & Mood', category: 'Mindful', favorite: false }
+      ],
+      songs: [
+        {
+          id: crypto.randomUUID(),
+          title: 'Lofi Hip Hop Radio — Beats to Relax/Study to',
+          artist: 'Lofi Girl',
+          vibe: 'Focus',
+          url: 'https://www.youtube.com/watch?v=jfKfPfyJRdk'
+        },
+        {
+          id: crypto.randomUUID(),
+          title: 'Synthwave Radio — Beats to Chill/Game to',
+          artist: 'Lofi Girl',
+          vibe: 'Chill',
+          url: 'https://www.youtube.com/watch?v=4xDzrJKXOOY'
+        },
+        {
+          id: crypto.randomUUID(),
+          title: 'High Energy Workout Mix',
+          artist: 'Motivation Beats',
+          vibe: 'Hype',
+          url: ''
+        }
+      ]
+    });
+
+    let state = loadState();
+    if (!activeSongId && state.songs.length) activeSongId = state.songs[0].id;
+
+    function todayStr() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts|live)\/|.*[?&]v=)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
+      const match = String(url).trim().match(regExp);
+      return match ? match[1] : null;
+    }
+
+    function renderYouTubePlayer(url, title = 'Motivation Track', compact = false) {
+      const videoId = extractYouTubeId(url);
+      if (!videoId) {
+        return `
+          <div class="p-3 rounded-2xl bg-slate-100 text-[11px] text-slate-600 flex items-center justify-between gap-2">
+            <span>Belum ada link YouTube valid untuk lagu ini.</span>
+            ${url ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer" class="text-violet-600 font-bold underline shrink-0">Buka Link ↗</a>` : ''}
+          </div>
+        `;
+      }
+
+      const embedUrl = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`;
+      return `
+        <div class="space-y-1.5">
+          <div class="rounded-2xl overflow-hidden bg-black ${compact ? 'h-40' : 'aspect-video'} shadow-sm">
+            <iframe
+              class="w-full h-full"
+              src="${embedUrl}"
+              title="${escapeAttr(title)}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="flex justify-end">
+            <a href="https://www.youtube.com/watch?v=${videoId}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-fuchsia-600 hover:underline">
+              Buka di YouTube ↗
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState(message = 'Perubahan tersimpan', canUndo = false) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      showToast(message, canUndo);
+    }
+
+    function resetDemoData() {
+      state = defaultState();
+      activeSongId = state.songs[0]?.id || null;
+      activeVibeFilter = 'All';
+      saveState('Data contoh dipulihkan');
+    }
+
+    function showToast(msg, canUndo = false) {
+      const bar = document.getElementById('toastBar');
+      const textEl = document.getElementById('toastMessage');
+      const undoBtn = document.getElementById('toastUndoBtn');
+      textEl.textContent = msg;
+      undoBtn.classList.toggle('hidden', !(canUndo && lastDeletedSnapshot));
+      bar.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => bar.classList.add('hidden'), 4000);
+    }
+
+    document.getElementById('toastUndoBtn').addEventListener('click', () => {
+      if (!lastDeletedSnapshot) return;
+      state = lastDeletedSnapshot;
+      lastDeletedSnapshot = null;
+      document.getElementById('toastBar').classList.add('hidden');
+      saveState('Aksi dibatalkan (Undo)');
+    });
+
+    function setQuickMood(emoji, label) {
+      state.profile.moodEmoji = emoji;
+      state.profile.moodLabel = label;
+      saveState(`Mood diubah ke ${emoji} ${label}`);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isActive = btn.dataset.nav === tab || (tab === 'songs' && btn.dataset.nav === 'sparks');
+        btn.className = isActive
+          ? 'nav-item flex flex-col items-center py-1 rounded-xl text-violet-600 font-bold text-[11px] bg-violet-50'
+          : 'nav-item flex flex-col items-center py-1 rounded-xl text-slate-500 font-medium text-[11px]';
+      });
+      renderContent();
+    }
+
+    function calcBudgetSummary() {
+      let income = 0, expense = 0, saving = 0;
+      state.transactions.forEach(t => {
+        const amt = Number(t.amount) || 0;
+        if (t.type === 'income') income += amt;
+        else if (t.type === 'expense') expense += amt;
+        else if (t.type === 'saving') saving += amt;
+      });
+      const remaining = income - expense - saving;
+      return { income, expense, saving, remaining };
+    }
+
+    function calcDreamPct(dream) {
+      if (!dream || !dream.targetAmount) return 0;
+      return Math.min(100, Math.round((Number(dream.currentAmount) / Number(dream.targetAmount)) * 100));
+    }
+
+    function renderHeaderAndSummary() {
+      const hour = new Date().getHours();
+      document.getElementById('greetingText').textContent =
+        hour < 12 ? 'Good Morning ✨' : hour < 18 ? 'Good Afternoon 🌤️' : 'Good Evening 🌙';
+      document.getElementById('userNameDisplay').textContent = state.profile.name;
+      document.getElementById('streakBadge').textContent = `${state.profile.streak}d`;
+
+      const { remaining } = calcBudgetSummary();
+      const budgetEl = document.getElementById('summaryBudget');
+      budgetEl.textContent = formatRupiah(remaining);
+      budgetEl.className = `text-base font-extrabold mt-0.5 ${remaining >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+
+      const topDream = state.dreams[0];
+      document.getElementById('summaryDreamPct').textContent = topDream ? `${calcDreamPct(topDream)}%` : '0%';
+    }
+
+    function renderContent() {
+      const container = document.getElementById('appContent');
+      if (activeTab === 'home') container.innerHTML = viewHome();
+      else if (activeTab === 'journal') container.innerHTML = viewJournal();
+      else if (activeTab === 'budget') container.innerHTML = viewBudget();
+      else if (activeTab === 'dreams') container.innerHTML = viewDreams();
+      else if (activeTab === 'sparks') container.innerHTML = viewSparks();
+      else if (activeTab === 'songs') container.innerHTML = viewSongs();
+    }
+
+    function viewHome() {
+      const spark = state.sparks[0] || { text: 'Mulai harimu dengan niat yang jelas.', author: 'SparkSpace' };
+      const song = state.songs.find(s => s.id === activeSongId) || state.songs[0];
+      const latestJournal = state.journals[0];
+      const latestTx = state.transactions.slice(0, 2);
+
+      return `
+        <!-- Banner Motivasi -->
+        <div class="rounded-3xl p-4 bg-gradient-to-r from-amber-400 via-pink-500 to-violet-600 text-white shadow-md">
+          <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-white/80 mb-1">
+            <span>✨ Daily Spark</span>
+            <button onclick="shuffleSpark()" class="px-2 py-0.5 rounded-full bg-white/20 hover:bg-white/30">Acak ↻</button>
+          </div>
+          <p class="text-sm font-bold leading-snug">"${escapeHtml(spark.text)}"</p>
+          <p class="text-[11px] text-white/80 mt-1">— ${escapeHtml(spark.author || 'Personal')}</p>
+        </div>
+
+        <!-- Ringkasan Jurnal Terbaru -->
+        <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-extrabold">✍️ Jurnal Terbaru</h3>
+            <button onclick="openJournalModal()" class="text-xs font-bold text-violet-600">+ Tulis</button>
+          </div>
+          ${latestJournal ? `
+            <div class="p-3 rounded-2xl bg-slate-50">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold">${latestJournal.moodEmoji} ${escapeHtml(latestJournal.title || latestJournal.moodLabel)}</span>
+                <span class="text-slate-400">${latestJournal.date}</span>
+              </div>
+              <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(latestJournal.content)}</p>
+            </div>
+          ` : `<p class="text-xs text-slate-400">Belum ada catatan jurnal.</p>`}
+        </div>
+
+        <!-- Ringkasan Transaksi & Mood -->
+        <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-extrabold">💸 Money & Mood</h3>
+            <button onclick="switchTab('budget')" class="text-xs font-bold text-emerald-600">Lihat Semua →</button>
+          </div>
+          <div class="space-y-2">
+            ${latestTx.length ? latestTx.map(t => `
+              <div class="flex items-center justify-between text-xs p-2.5 rounded-2xl bg-slate-50">
+                <div>
+                  <p class="font-bold text-slate-700">${escapeHtml(t.category)} <span class="ml-1 px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-[10px]">${escapeHtml(t.emotion)}</span></p>
+                  <p class="text-[11px] text-slate-400">${escapeHtml(t.note || t.date)}</p>
+                </div>
+                <span class="font-extrabold ${t.type === 'income' ? 'text-emerald-600' : 'text-rose-600'}">
+                  ${t.type === 'income' ? '+' : '-'}${formatRupiah(t.amount)}
+                </span>
+              </div>
+            `).join('') : `<p class="text-xs text-slate-400">Belum ada transaksi.</p>`}
+          </div>
+        </div>
+
+        <!-- Mini Player YouTube Song of Motivation -->
+        ${song ? `
+          <div class="bg-white text-slate-800 rounded-3xl p-4 border border-slate-100 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[10px] uppercase tracking-wider text-fuchsia-600 font-bold">🎧 Sonic Booster • ${escapeHtml(song.vibe)}</p>
+                <p class="text-xs font-extrabold truncate">${escapeHtml(song.title)}</p>
+                <p class="text-[11px] text-slate-400 truncate">${escapeHtml(song.artist || 'Motivation Track')}</p>
+              </div>
+              <button onclick="switchTab('songs')" class="px-3 py-1.5 rounded-xl bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-700 text-xs font-bold shrink-0">Semua Lagu</button>
+            </div>
+            ${renderYouTubePlayer(song.url, song.title, true)}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function viewJournal() {
+      return `
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold">✍️ Journaling (CRUD)</h2>
+          <button onclick="openJournalModal()" class="px-3 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-bold">+ Entri Baru</button>
+        </div>
+        <div class="space-y-3">
+          ${state.journals.length ? state.journals.map(j => `
+            <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-lg mr-1">${j.moodEmoji}</span>
+                  <span class="font-extrabold text-sm">${escapeHtml(j.title || j.moodLabel)}</span>
+                  <p class="text-[11px] text-slate-400">${j.date} • Mood: ${escapeHtml(j.moodLabel)}</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <button onclick="openJournalModal('${j.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold">Edit</button>
+                  <button onclick="deleteJournal('${j.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(j.content)}</p>
+              ${(j.tags && j.tags.length) ? `<div class="flex flex-wrap gap-1">${j.tags.map(tag => `<span class="px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 text-[10px] font-semibold">#${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
+            </div>
+          `).join('') : `<div class="bg-white rounded-3xl p-6 text-center text-xs text-slate-400">Belum ada jurnal. Klik "+ Entri Baru" untuk mulai menulis.</div>`}
+        </div>
+      `;
+    }
+
+    function viewBudget() {
+      const { income, expense, saving, remaining } = calcBudgetSummary();
+      return `
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold">💸 Budgeting & Mood</h2>
+          <button onclick="openTxModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">+ Transaksi</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white rounded-2xl p-3 border border-slate-100">
+            <p class="text-[10px] text-slate-400 font-semibold">MASUK</p>
+            <p class="text-xs font-extrabold text-emerald-600 mt-0.5">${formatRupiah(income)}</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-100">
+            <p class="text-[10px] text-slate-400 font-semibold">KELUAR</p>
+            <p class="text-xs font-extrabold text-rose-600 mt-0.5">${formatRupiah(expense)}</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-100">
+            <p class="text-[10px] text-slate-400 font-semibold">TABUNG</p>
+            <p class="text-xs font-extrabold text-sky-600 mt-0.5">${formatRupiah(saving)}</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl p-3 border border-slate-100 flex items-center justify-between text-xs">
+          <span class="font-semibold text-slate-600">Saldo Bersih Tersedia:</span>
+          <span class="font-extrabold ${remaining >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatRupiah(remaining)}</span>
+        </div>
+        <div class="space-y-2.5">
+          ${state.transactions.map(t => `
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-extrabold text-slate-800">${escapeHtml(t.category)} <span class="ml-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]">Mood: ${escapeHtml(t.emotion)}</span></p>
+                <p class="text-[11px] text-slate-400">${t.date} • ${escapeHtml(t.note || t.type)}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs font-extrabold ${t.type === 'income' ? 'text-emerald-600' : 'text-rose-600'}">${t.type === 'income' ? '+' : '-'}${formatRupiah(t.amount)}</p>
+                <div class="flex gap-1.5 justify-end mt-1">
+                  <button onclick="openTxModal('${t.id}')" class="text-[11px] font-semibold text-slate-500 hover:text-slate-800">Edit</button>
+                  <button onclick="deleteTx('${t.id}')" class="text-[11px] font-semibold text-rose-500 hover:text-rose-700">Hapus</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function viewDreams() {
+      return `
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold">🎯 Target of Dream</h2>
+          <button onclick="openDreamModal()" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">+ Target Baru</button>
+        </div>
+        <div class="space-y-3">
+          ${state.dreams.map(d => {
+            const pct = calcDreamPct(d);
+            return `
+              <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-extrabold">${escapeHtml(d.title)}</h3>
+                    <p class="text-[11px] text-slate-400">${formatRupiah(d.currentAmount)} / ${formatRupiah(d.targetAmount)} ${d.deadline ? `• Target: ${d.deadline}` : ''}</p>
+                  </div>
+                  <div class="flex gap-1.5">
+                    <button onclick="openDreamModal('${d.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold">Edit</button>
+                    <button onclick="deleteDream('${d.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-semibold">Hapus</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] font-bold text-sky-700 mb-1">
+                    <span>Progres</span>
+                    <span>${pct}%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-sky-500 to-violet-500 rounded-full transition-all" style="width:${pct}%"></div>
+                  </div>
+                </div>
+                <div class="space-y-1.5 pt-1">
+                  <p class="text-[11px] font-bold text-slate-500">Sub-Quest:</p>
+                  ${(d.subquests || []).map(sq => `
+                    <label class="flex items-center gap-2 text-xs bg-slate-50 px-3 py-2 rounded-xl cursor-pointer">
+                      <input type="checkbox" ${sq.done ? 'checked' : ''} onchange="toggleSubquest('${d.id}', '${sq.id}')" class="rounded accent-violet-600">
+                      <span class="${sq.done ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${escapeHtml(sq.title)}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function viewSparks() {
+      return `
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold">✨ Motivations Pages</h2>
+          <div class="flex gap-1.5">
+            <button onclick="switchTab('songs')" class="px-3 py-1.5 rounded-xl bg-fuchsia-100 text-fuchsia-700 text-xs font-bold">🎧 Songs</button>
+            <button onclick="openSparkModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold">+ Spark</button>
+          </div>
+        </div>
+        <div class="space-y-3">
+          ${state.sparks.map(s => `
+            <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700 text-[10px] font-bold">${escapeHtml(s.category || 'Spark')}</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="toggleFavoriteSpark('${s.id}')" class="text-sm">${s.favorite ? '❤️' : '🤍'}</button>
+                  <button onclick="openSparkModal('${s.id}')" class="text-xs font-semibold text-slate-500">Edit</button>
+                  <button onclick="deleteSpark('${s.id}')" class="text-xs font-semibold text-rose-500">Hapus</button>
+                </div>
+              </div>
+              <p class="text-sm font-bold text-slate-800">"${escapeHtml(s.text)}"</p>
+              <p class="text-xs text-slate-400">— ${escapeHtml(s.author || 'Anonim')}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function setVibeFilter(vibe) {
+      activeVibeFilter = vibe;
+      renderContent();
+    }
+
+    function viewSongs() {
+      const vibes = ['All', 'Focus', 'Chill', 'Hype'];
+      const currentSong = state.songs.find(s => s.id === activeSongId) || state.songs[0];
+      const filteredSongs = activeVibeFilter === 'All'
+        ? state.songs
+        : state.songs.filter(s => s.vibe === activeVibeFilter);
+
+      return `
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold">🎧 Song of Motivation</h2>
+          <button onclick="openSongModal()" class="px-3 py-1.5 rounded-xl bg-fuchsia-600 text-white text-xs font-bold">+ Lagu</button>
+        </div>
+
+        <!-- Filter Vibe -->
+        <div class="flex gap-1.5 overflow-x-auto pb-1">
+          ${vibes.map(v => `
+            <button onclick="setVibeFilter('${v}')" class="px-3 py-1 rounded-full text-xs font-bold transition ${activeVibeFilter === v ? 'bg-fuchsia-600 text-white' : 'bg-white text-slate-600 border border-slate-200'}">
+              ${v}
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Player Aktif -->
+        ${currentSong ? `
+          <div class="bg-white rounded-3xl p-4 border border-fuchsia-200 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-700 text-[10px] font-bold">Sedang Dipilih • ${escapeHtml(currentSong.vibe)}</span>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-slate-800">${escapeHtml(currentSong.title)}</p>
+              <p class="text-xs text-slate-400">${escapeHtml(currentSong.artist || 'Motivation Track')}</p>
+            </div>
+            ${renderYouTubePlayer(currentSong.url, currentSong.title, false)}
+          </div>
+        ` : ''}
+
+        <!-- Daftar Lagu -->
+        <div class="space-y-2.5">
+          ${filteredSongs.length ? filteredSongs.map(song => {
+            const isPlaying = song.id === activeSongId;
+            return `
+              <div class="bg-white rounded-2xl p-3.5 border ${isPlaying ? 'border-fuchsia-400 ring-2 ring-fuchsia-100' : 'border-slate-100'} flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="px-2 py-0.5 rounded-full bg-fuchsia-50 text-fuchsia-700 text-[10px] font-bold">${escapeHtml(song.vibe)}</span>
+                  <p class="text-xs font-extrabold text-slate-800 truncate mt-1">${isPlaying ? '▶️ ' : ''}${escapeHtml(song.title)}</p>
+                  <p class="text-[11px] text-slate-400 truncate">${escapeHtml(song.artist || 'Motivation Track')}</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="selectSong('${song.id}')" class="px-2.5 py-1 rounded-lg bg-fuchsia-600 text-white text-xs font-bold">Pilih</button>
+                  <button onclick="openSongModal('${song.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold">Edit</button>
+                  <button onclick="deleteSong('${song.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-semibold">Hapus</button>
+                </div>
+              </div>
+            `;
+          }).join('') : `<div class="bg-white rounded-3xl p-5 text-center text-xs text-slate-400">Belum ada lagu untuk vibe "${escapeHtml(activeVibeFilter)}".</div>`}
+        </div>
+      `;
+    }
+
+    // --- CRUD HANDLERS ---
+    function openModal(title, html, onSubmit) {
+      document.getElementById('modalTitle').textContent = title;
+      const form = document.getElementById('modalForm');
+      form.innerHTML = html;
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        onSubmit(new FormData(form));
+        closeModal();
+      };
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+
+    function openProfileModal() {
+      openModal('Profil & Streak', `
+        <label class="block text-xs font-bold">Nama Panggilan</label>
+        <input name="name" value="${escapeAttr(state.profile.name)}" required class="w-full border rounded-xl px-3 py-2 text-xs">
+        <label class="block text-xs font-bold">Streak Hari</label>
+        <input name="streak" type="number" min="0" value="${state.profile.streak}" required class="w-full border rounded-xl px-3 py-2 text-xs">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-violet-600 text-white text-xs font-bold">Simpan</button>
+      `, (fd) => {
+        state.profile.name = fd.get('name').trim();
+        state.profile.streak = Number(fd.get('streak')) || 0;
+        saveState('Profil diperbarui');
+      });
+    }
+
+    function openJournalModal(id = null) {
+      const existing = state.journals.find(x => x.id === id);
+      openModal(existing ? 'Edit Jurnal' : 'Tulis Jurnal', `
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold">Mood Emoji</label>
+            <select name="moodEmoji" class="w-full border rounded-xl px-3 py-2 text-xs">
+              ${['🤩', '😊', '😐', '😔', '🤯'].map(e => `<option value="${e}" ${existing?.moodEmoji === e ? 'selected' : ''}>${e}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold">Label Mood</label>
+            <input name="moodLabel" value="${escapeAttr(existing?.moodLabel || state.profile.moodLabel)}" required class="w-full border rounded-xl px-3 py-2 text-xs">
+          </div>
+        </div>
+        <label class="block text-xs font-bold">Judul Singkat</label>
+        <input name="title" value="${escapeAttr(existing?.title || '')}" placeholder="Contoh: Refleksi hari ini" class="w-full border rounded-xl px-3 py-2 text-xs">
+        <label class="block text-xs font-bold">Isi Pikiran</label>
+        <textarea name="content" rows="4" required class="w-full border rounded-xl px-3 py-2 text-xs">${escapeHtml(existing?.content || '')}</textarea>
+        <label class="block text-xs font-bold">Tags (pisah koma)</label>
+        <input name="tags" value="${escapeAttr((existing?.tags || []).join(', '))}" placeholder="fokus, kuliah, syukur" class="w-full border rounded-xl px-3 py-2 text-xs">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-violet-600 text-white text-xs font-bold">Simpan Jurnal</button>
+      `, (fd) => {
+        const tags = fd.get('tags').split(',').map(s => s.trim()).filter(Boolean);
+        if (existing) {
+          existing.moodEmoji = fd.get('moodEmoji');
+          existing.moodLabel = fd.get('moodLabel').trim();
+          existing.title = fd.get('title').trim();
+          existing.content = fd.get('content').trim();
+          existing.tags = tags;
+          saveState('Jurnal diperbarui');
+        } else {
+          state.journals.unshift({
+            id: crypto.randomUUID(),
+            moodEmoji: fd.get('moodEmoji'),
+            moodLabel: fd.get('moodLabel').trim(),
+            title: fd.get('title').trim(),
+            content: fd.get('content').trim(),
+            tags,
+            date: todayStr()
+          });
+          saveState('Jurnal ditambahkan');
+        }
+      });
+    }
+
+    function deleteJournal(id) {
+      lastDeletedSnapshot = structuredClone(state);
+      state.journals = state.journals.filter(x => x.id !== id);
+      saveState('Jurnal dihapus', true);
+    }
+
+    function openTxModal(id = null) {
+      const existing = state.transactions.find(x => x.id === id);
+      const dreamOptions = state.dreams.map(d => `<option value="${d.id}" ${existing?.dreamId === d.id ? 'selected' : ''}>${escapeHtml(d.title)}</option>`).join('');
+      openModal(existing ? 'Edit Transaksi' : 'Catat Transaksi', `
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold">Tipe</label>
+            <select name="type" class="w-full border rounded-xl px-3 py-2 text-xs">
+              <option value="expense" ${existing?.type === 'expense' ? 'selected' : ''}>Pengeluaran</option>
+              <option value="income" ${existing?.type === 'income' ? 'selected' : ''}>Pemasukan</option>
+              <option value="saving" ${existing?.type === 'saving' ? 'selected' : ''}>Tabungan Impian</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold">Nominal (Rp)</label>
+            <input name="amount" type="number" min="1" value="${existing?.amount || ''}" required class="w-full border rounded-xl px-3 py-2 text-xs">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold">Kategori</label>
+            <input name="category" value="${escapeAttr(existing?.category || '')}" placeholder="Makan, Transport, dll" required class="w-full border rounded-xl px-3 py-2 text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-bold">Mood Saat Transaksi</label>
+            <select name="emotion" class="w-full border rounded-xl px-3 py-2 text-xs">
+              ${['Senang', 'Kebutuhan', 'Stres', 'Gabut'].map(em => `<option value="${em}" ${existing?.emotion === em ? 'selected' : ''}>${em}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <label class="block text-xs font-bold">Hubungkan ke Target Impian (Opsional)</label>
+        <select name="dreamId" class="w-full border rounded-xl px-3 py-2 text-xs">
+          <option value="">-- Tidak dihubungkan --</option>
+          ${dreamOptions}
+        </select>
+        <label class="block text-xs font-bold">Catatan</label>
+        <input name="note" value="${escapeAttr(existing?.note || '')}" class="w-full border rounded-xl px-3 py-2 text-xs">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Simpan Transaksi</button>
+      `, (fd) => {
+        const payload = {
+          type: fd.get('type'),
+          amount: Number(fd.get('amount')) || 0,
+          category: fd.get('category').trim(),
+          emotion: fd.get('emotion'),
+          dreamId: fd.get('dreamId'),
+          note: fd.get('note').trim()
+        };
+        if (payload.type === 'saving' && payload.dreamId) {
+          const targetDream = state.dreams.find(d => d.id === payload.dreamId);
+          const diff = existing ? (payload.amount - existing.amount) : payload.amount;
+          if (targetDream) targetDream.currentAmount = Math.max(0, Number(targetDream.currentAmount || 0) + diff);
+        }
+        if (existing) {
+          Object.assign(existing, payload);
+          saveState('Transaksi diperbarui');
+        } else {
+          state.transactions.unshift({ id: crypto.randomUUID(), ...payload, date: todayStr() });
+          saveState('Transaksi dicatat');
+        }
+      });
+    }
+
+    function deleteTx(id) {
+      lastDeletedSnapshot = structuredClone(state);
+      state.transactions = state.transactions.filter(x => x.id !== id);
+      saveState('Transaksi dihapus', true);
+    }
+
+    function openDreamModal(id = null) {
+      const existing = state.dreams.find(x => x.id === id);
+      const subquestText = (existing?.subquests || []).map(s => s.title).join('\n');
+      openModal(existing ? 'Edit Target Impian' : 'Target Impian Baru', `
+        <label class="block text-xs font-bold">Nama Target</label>
+        <input name="title" value="${escapeAttr(existing?.title || '')}" required class="w-full border rounded-xl px-3 py-2 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold">Target Dana (Rp)</label>
+            <input name="targetAmount" type="number" min="1" value="${existing?.targetAmount || 1000000}" required class="w-full border rounded-xl px-3 py-2 text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-bold">Terkumpul (Rp)</label>
+            <input name="currentAmount" type="number" min="0" value="${existing?.currentAmount || 0}" required class="w-full border rounded-xl px-3 py-2 text-xs">
+          </div>
+        </div>
+        <label class="block text-xs font-bold">Deadline</label>
+        <input name="deadline" type="date" value="${existing?.deadline || ''}" class="w-full border rounded-xl px-3 py-2 text-xs">
+        <label class="block text-xs font-bold">Sub-Quest (1 baris = 1 langkah)</label>
+        <textarea name="subquests" rows="3" placeholder="Langkah 1&#10;Langkah 2" class="w-full border rounded-xl px-3 py-2 text-xs">${escapeHtml(subquestText)}</textarea>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold">Simpan Target</button>
+      `, (fd) => {
+        const lines = fd.get('subquests').split('\n').map(l => l.trim()).filter(Boolean);
+        const subquests = lines.map((title, idx) => {
+          const prev = existing?.subquests?.[idx];
+          return { id: prev?.id || crypto.randomUUID(), title, done: prev?.done || false };
+        });
+        if (existing) {
+          existing.title = fd.get('title').trim();
+          existing.targetAmount = Number(fd.get('targetAmount')) || 0;
+          existing.currentAmount = Number(fd.get('currentAmount')) || 0;
+          existing.deadline = fd.get('deadline');
+          existing.subquests = subquests;
+          saveState('Target diperbarui');
+        } else {
+          state.dreams.unshift({
+            id: crypto.randomUUID(),
+            title: fd.get('title').trim(),
+            targetAmount: Number(fd.get('targetAmount')) || 0,
+            currentAmount: Number(fd.get('currentAmount')) || 0,
+            deadline: fd.get('deadline'),
+            subquests
+          });
+          saveState('Target impian dibuat');
+        }
+      });
+    }
+
+    function toggleSubquest(dreamId, subId) {
+      const dream = state.dreams.find(d => d.id === dreamId);
+      const sq = dream?.subquests?.find(s => s.id === subId);
+      if (sq) {
+        sq.done = !sq.done;
+        saveState(sq.done ? 'Sub-quest selesai!' : 'Sub-quest dibuka kembali');
+      }
+    }
+
+    function deleteDream(id) {
+      lastDeletedSnapshot = structuredClone(state);
+      state.dreams = state.dreams.filter(d => d.id !== id);
+      saveState('Target dihapus', true);
+    }
+
+    function openSparkModal(id = null) {
+      const existing = state.sparks.find(x => x.id === id);
+      openModal(existing ? 'Edit Spark' : 'Tambah Motivasi / Spark', `
+        <label class="block text-xs font-bold">Kutipan / Afirmasi</label>
+        <textarea name="text" rows="3" required class="w-full border rounded-xl px-3 py-2 text-xs">${escapeHtml(existing?.text || '')}</textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold">Sumber / Penulis</label>
+            <input name="author" value="${escapeAttr(existing?.author || '')}" class="w-full border rounded-xl px-3 py-2 text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-bold">Kategori</label>
+            <input name="category" value="${escapeAttr(existing?.category || 'Focus')}" class="w-full border rounded-xl px-3 py-2 text-xs">
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 text-white text-xs font-bold">Simpan Spark</button>
+      `, (fd) => {
+        if (existing) {
+          existing.text = fd.get('text').trim();
+          existing.author = fd.get('author').trim();
+          existing.category = fd.get('category').trim();
+          saveState('Spark diperbarui');
+        } else {
+          state.sparks.unshift({
+            id: crypto.randomUUID(),
+            text: fd.get('text').trim(),
+            author: fd.get('author').trim(),
+            category: fd.get('category').trim(),
+            favorite: false
+          });
+          saveState('Spark ditambahkan');
+        }
+      });
+    }
+
+    function toggleFavoriteSpark(id) {
+      const sp = state.sparks.find(x => x.id === id);
+      if (sp) {
+        sp.favorite = !sp.favorite;
+        saveState(sp.favorite ? 'Ditambahkan ke favorit' : 'Dihapus dari favorit');
+      }
+    }
+
+    function shuffleSpark() {
+      if (state.sparks.length > 1) {
+        const first = state.sparks.shift();
+        state.sparks.push(first);
+        saveState('Kutipan diacak');
+      }
+    }
+
+    function deleteSpark(id) {
+      lastDeletedSnapshot = structuredClone(state);
+      state.sparks = state.sparks.filter(x => x.id !== id);
+      saveState('Spark dihapus', true);
+    }
+
+    function openSongModal(id = null) {
+      const existing = state.songs.find(x => x.id === id);
+      openModal(existing ? 'Edit Lagu Motivasi' : 'Tambah Lagu Motivasi', `
+        <label class="block text-xs font-bold">Judul Lagu / Video</label>
+        <input name="title" value="${escapeAttr(existing?.title || '')}" required class="w-full border rounded-xl px-3 py-2 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold">Artis / Kreator</label>
+            <input name="artist" value="${escapeAttr(existing?.artist || '')}" class="w-full border rounded-xl px-3 py-2 text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-bold">Vibe</label>
+            <select name="vibe" class="w-full border rounded-xl px-3 py-2 text-xs">
+              ${['Focus', 'Chill', 'Hype'].map(v => `<option value="${v}" ${existing?.vibe === v ? 'selected' : ''}>${v}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <label class="block text-xs font-bold">Link YouTube</label>
+        <input name="url" type="url" value="${escapeAttr(existing?.url || '')}" placeholder="https://youtu.be/... atau https://youtube.com/watch?v=..." class="w-full border rounded-xl px-3 py-2 text-xs">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-fuchsia-600 text-white text-xs font-bold">Simpan Lagu</button>
+      `, (fd) => {
+        if (existing) {
+          existing.title = fd.get('title').trim();
+          existing.artist = fd.get('artist').trim();
+          existing.vibe = fd.get('vibe');
+          existing.url = fd.get('url').trim();
+          saveState('Lagu diperbarui');
+        } else {
+          const newSong = {
+            id: crypto.randomUUID(),
+            title: fd.get('title').trim(),
+            artist: fd.get('artist').trim(),
+            vibe: fd.get('vibe'),
+            url: fd.get('url').trim()
+          };
+          state.songs.unshift(newSong);
+          activeSongId = newSong.id;
+          saveState('Lagu ditambahkan');
+        }
+      });
+    }
+
+    function selectSong(id) {
+      activeSongId = id;
+      const song = state.songs.find(s => s.id === id);
+      saveState(song ? `Dipilih: ${song.title}` : 'Lagu dipilih');
+    }
+
+    function deleteSong(id) {
+      lastDeletedSnapshot = structuredClone(state);
+      state.songs = state.songs.filter(x => x.id !== id);
+      if (activeSongId === id) activeSongId = state.songs[0]?.id || null;
+      saveState('Lagu dihapus', true);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    function renderAll() {
+      renderHeaderAndSummary();
+      renderContent();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
